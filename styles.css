@@ -1,0 +1,412 @@
+/* ============================================
+   Fonz Investment Website - Styles
+   Colors: Gold (#D4AF37) and Dark Navy (#1A2847)
+   LED Effects: Gold, Orange, and Yellow
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'Cairo', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #1A2847;
+    color: #FFFFFF;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+@media (min-width: 768px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        padding: 0 2rem;
+    }
+}
+
+/* ============================================
+   Header Styles
+   ============================================ */
+
+.header {
+    background-color: #0F1B2E;
+    border-bottom: 2px solid #D4AF37;
+    padding: 2rem 0;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.logo {
+    height: 80px;
+    width: 80px;
+    object-fit: contain;
+}
+
+.header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #D4AF37;
+    text-align: center;
+}
+
+.header-subtitle {
+    text-align: center;
+    color: #B0B0B0;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+    .header-title {
+        font-size: 2rem;
+    }
+}
+
+/* ============================================
+   Main Content
+   ============================================ */
+
+.main {
+    background-color: #1A2847;
+    padding: 3rem 0;
+    min-height: calc(100vh - 200px);
+}
+
+/* ============================================
+   Plans Section
+   ============================================ */
+
+.plans-section {
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #D4AF37;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+    .plans-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .plans-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.plan-card {
+    background-color: #0F1B2E;
+    border: 2px solid #D4AF37;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.5s ease-out, ledGlow 3s ease-in-out infinite;
+}
+
+.plan-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+    animation: ledPulse 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.plan-card:hover {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), 0 0 30px rgba(255, 140, 0, 0.3), inset 0 0 15px rgba(212, 175, 55, 0.1);
+    transform: translateY(-5px);
+    border-color: #FFD700;
+}
+
+.plan-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #D4AF37;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.plan-field {
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.plan-label {
+    font-size: 0.75rem;
+    color: #B0B0B0;
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+.plan-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #D4AF37;
+}
+
+/* ============================================
+   Notes Section
+   ============================================ */
+
+.notes-section {
+    margin-bottom: 4rem;
+}
+
+.notes-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.note-box {
+    background-color: #0F1B2E;
+    border-left: 4px solid #D4AF37;
+    padding: 1.5rem;
+    border-radius: 0.25rem;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.note-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #D4AF37;
+    margin-bottom: 0.5rem;
+}
+
+.note-text {
+    color: #B0B0B0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ============================================
+   Agent Section
+   ============================================ */
+
+.agent-section {
+    margin-bottom: 4rem;
+}
+
+.agent-card {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: #0F1B2E;
+    border: 2px solid #D4AF37;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.agent-card:hover {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    border-color: #FFD700;
+}
+
+.agent-label {
+    color: #B0B0B0;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.agent-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #D4AF37;
+    margin-bottom: 0.5rem;
+}
+
+.agent-handle {
+    font-size: 1rem;
+    color: #B0B0B0;
+    margin-bottom: 1.5rem;
+}
+
+.telegram-button {
+    display: inline-block;
+    background-color: #D4AF37;
+    color: #1A2847;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.telegram-button:hover {
+    background-color: #FFD700;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+.footer {
+    background-color: #0F1B2E;
+    border-top: 2px solid #D4AF37;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.footer-text {
+    color: #B0B0B0;
+    margin-bottom: 0.5rem;
+}
+
+.footer-rights {
+    color: #666666;
+    font-size: 0.85rem;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .agent-name {
+        font-size: 1.5rem;
+    }
+
+    .plan-card {
+        padding: 1rem;
+    }
+
+    .plan-title {
+        font-size: 1.2rem;
+    }
+}
+
+/* ============================================
+   Accessibility
+   ============================================ */
+
+a:focus,
+button:focus {
+    outline: 2px solid #D4AF37;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   LED Animations
+   ============================================ */
+
+@keyframes ledPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+    50% {
+        transform: scale(1.15);
+        opacity: 0.7;
+    }
+}
+
+@keyframes ledGlow {
+    0% {
+        box-shadow: 
+            0 0 5px #D4AF37, 
+            0 0 10px #D4AF37, 
+            0 0 15px #FF8C00, 
+            inset 0 0 10px rgba(212, 175, 55, 0.15);
+    }
+    25% {
+        box-shadow: 
+            0 0 10px #D4AF37, 
+            0 0 20px #D4AF37, 
+            0 0 30px #FF8C00, 
+            inset 0 0 15px rgba(212, 175, 55, 0.25);
+    }
+    50% {
+        box-shadow: 
+            0 0 15px #D4AF37, 
+            0 0 30px #FF8C00, 
+            0 0 40px #FFD700, 
+            inset 0 0 20px rgba(212, 175, 55, 0.35);
+    }
+    75% {
+        box-shadow: 
+            0 0 10px #D4AF37, 
+            0 0 20px #D4AF37, 
+            0 0 30px #FF8C00, 
+            inset 0 0 15px rgba(212, 175, 55, 0.25);
+    }
+    100% {
+        box-shadow: 
+            0 0 5px #D4AF37, 
+            0 0 10px #D4AF37, 
+            0 0 15px #FF8C00, 
+            inset 0 0 10px rgba(212, 175, 55, 0.15);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   LED Color Scheme
+   Gold (#D4AF37) - Primary
+   Orange (#FF8C00) - Secondary
+   Yellow (#FFD700) - Accent
+   ============================================ */
